@@ -27,7 +27,6 @@
 
 - **`hb-support-service`** — REST (`/api/v1/tickets`, `/api/v1/technicians/me/tickets`, `/api/v1/customers`, `/api/v1/services`).
 - **`platform-iam` (Keycloak)** — realm `hibit`, client público com PKCE; redirect URI `http://localhost:4201/*` em local. Roles distintos por persona: `admin`, `tecnico`, `atendente`.
-- **`@hubinity/tailwind-preset`** — tokens de design compartilhados.
 
 ### Infraestrutura e Serviços Externos
 
@@ -39,10 +38,9 @@
 | :--- | :--- | :--- |
 | Framework | Angular | 22 |
 | Estilo | Tailwind CSS | 4 |
-| Preset de tokens | `@hubinity/tailwind-preset` | última publicada |
-| Primitives headless | `@spartan/ui` ou `ng-primitives` | última estável |
-| Ícones | `lucide-angular` | última estável |
-| Fonte | Inter via `@fontsource` | — |
+| Primitives headless | `spartan-ng` (`@spartan-ng/brain` + `@spartan-ng/cli`) | última estável |
+| Ícones | `@ng-icons/core` + `@ng-icons/lucide` | última estável |
+| Fonte | Montserrat via `@fontsource` | — |
 | Auth | adapter Keycloak (PKCE) | — |
 | E2E | Playwright | última estável |
 | Hosting | Vercel | Free |
@@ -55,7 +53,7 @@
   - **Mobile-first** para a rota `/tecnico` (touch targets ampliados, scroll vertical otimizado).
   - **Reactive Forms** com validação cruzada para criação de chamado.
   - **Drag & drop acessível** no kanban admin via primitives headless.
-  - Estilização **exclusivamente via Tailwind CSS 4**, consumindo o preset compartilhado.
+  - Estilização **exclusivamente via Tailwind CSS 4**, com tokens de tema definidos localmente neste repo (`src/styles.css`).
 
 ## 🗺️ Roadmap & Posição no Board
 
