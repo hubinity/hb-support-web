@@ -1,11 +1,4 @@
-export interface AppEnvironment {
-  apiBaseUrl: string;
-  keycloak: {
-    url: string;
-    realm: string;
-    clientId: string;
-  };
-}
+import type { AppEnvironment } from './environment.type';
 
 export const environment: AppEnvironment = {
   apiBaseUrl: 'https://hb-support-service.up.railway.app',
