@@ -76,6 +76,13 @@ Each gets its own spec → plan → implementation cycle.
 - Playwright scaffolded with one smoke test: an unauthenticated visit redirects to Keycloak's hosted login page.
 - Full cross-persona E2E coverage is sub-project #6, not this slice.
 
+## Addendum — corrections found while writing the implementation plan
+
+Two details in this spec were verified against real package registries/source and corrected; the implementation plan reflects the corrected versions, not the original wording above:
+
+- **Icons**: `lucide-angular@1.0.0`'s peer dependency range is `@angular/common "13.x - 21.x"` — it does not support Angular 22 and fails to install. Use **`@ng-icons/core` + `@ng-icons/lucide`** instead (peer dep `@angular/core >=21.0.0`, confirmed compatible). Same Lucide icon set, different Angular wrapper. This is also what spartan-ng's generated component styles already assume (their CVA classes target an `ng-icon` element selector, e.g. `[&_ng-icon:not([class*='text-'])]`).
+- **Env vars**: there is no native Angular `NG_APP_*` build-time replacement mechanism (verified: not present in `@angular/build`; the `define` builder option requires manually-listed keys, and the `@ngx-env/builder` community package that implements `NG_APP_*` doesn't yet support `@angular/build ^22`). Use Angular's native, fully-supported **`environment.ts` / `environment.development.ts` + `fileReplacements`** pattern instead (scaffolded via `ng generate environments`). These hold non-secret public client config (Keycloak URL/realm/client-id, API base URL) — safe to commit, since a PKCE public client has no client secret.
+
 ## Out of scope for this slice
 
 - Any real ticket/customer/technician/service data or API calls (`hb-support-service` doesn't exist yet either — confirmed empty).
