@@ -1,7 +1,7 @@
-# hb-support-web (Frontend) - Ecossistema Hubinity - Planned
+# hb-support-web (Frontend) - Ecossistema Hubinity
 
 > Parte integrante do ecossistema distribuído Hubinity.
-> ⚠️ **Status atual: Planned** — código de implementação ainda não foi escrito. Este README descreve o papel arquitetural pretendido conforme PRD seção 4 e roadmap em `docs/phases/`.
+> ✅ **Status atual: Bootstrap concluído** — Angular 22 + tema dark + shell de autenticação Keycloak + esqueleto de rotas por papel já implementados. Telas reais (Kanban, CRUD, execução, criação rápida) seguem o roadmap abaixo.
 
 ---
 
@@ -68,24 +68,18 @@
   - `4.12` — E2E cobrindo as 3 personas.
 - **Dependências bloqueadoras:** `hb-support-service` com endpoints de ciclo de vida (Fase 4.5) e cliente Keycloak `hibit` com roles configurados.
 
-## ⚙️ Variáveis de Ambiente (Previstas)
+## ⚙️ Configuração de Ambiente
 
-```bash
-NG_APP_SUPPORT_API_BASE_URL=https://hb-support-service.up.railway.app
-NG_APP_KEYCLOAK_URL=https://iam.hubinity.app
-NG_APP_KEYCLOAK_REALM=hibit
-NG_APP_KEYCLOAK_CLIENT_ID=hb-support-web
-```
+Não há variáveis de ambiente em tempo de build — a configuração (URL da API, URL/realm/client do Keycloak) vive em `src/environments/environment.ts` (produção) e `src/environments/environment.development.ts` (`ng serve`), trocadas automaticamente via `fileReplacements`. Nenhum dos dois arquivos contém segredo: `hb-support-web` é um client público PKCE, sem client secret.
 
-## 🚀 Como Será Executado (Quando Implementado)
+## 🚀 Como Executar
 
 ### Pré-requisitos
 
 - Node.js 22 LTS
-- Acesso ao GitHub Packages para `@hubinity/tailwind-preset`
 - Keycloak local rodando via `platform-infra` com usuários de teste nos 3 roles
 
-### Execução (Será disponível após bootstrap da Fase 4.8)
+### Execução
 
 ```bash
 npm ci
