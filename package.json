@@ -24,6 +24,8 @@
     "@spartan-ng/brain": "^0.0.1-alpha.720",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
+    "keycloak-angular": "^22.0.0",
+    "keycloak-js": "^26.2.4",
     "rxjs": "~7.8.0",
     "tailwind-merge": "^3.5.0",
     "tslib": "^2.3.0"
