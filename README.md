@@ -1,7 +1,7 @@
-# hb-support-web (Frontend) - Ecossistema Hubinity - Planned
+# hb-support-web (Frontend) - Ecossistema Hubinity
 
 > Parte integrante do ecossistema distribuído Hubinity.
-> ⚠️ **Status atual: Planned** — código de implementação ainda não foi escrito. Este README descreve o papel arquitetural pretendido conforme PRD seção 4 e roadmap em `docs/phases/`.
+> ✅ **Status atual: Bootstrap concluído** — Angular 22 + tema dark + shell de autenticação Keycloak + esqueleto de rotas por papel já implementados. Telas reais (Kanban, CRUD, execução, criação rápida) seguem o roadmap abaixo.
 
 ---
 
@@ -27,7 +27,6 @@
 
 - **`hb-support-service`** — REST (`/api/v1/tickets`, `/api/v1/technicians/me/tickets`, `/api/v1/customers`, `/api/v1/services`).
 - **`platform-iam` (Keycloak)** — realm `hibit`, client público com PKCE; redirect URI `http://localhost:4201/*` em local. Roles distintos por persona: `admin`, `tecnico`, `atendente`.
-- **`@hubinity/tailwind-preset`** — tokens de design compartilhados.
 
 ### Infraestrutura e Serviços Externos
 
@@ -39,10 +38,9 @@
 | :--- | :--- | :--- |
 | Framework | Angular | 22 |
 | Estilo | Tailwind CSS | 4 |
-| Preset de tokens | `@hubinity/tailwind-preset` | última publicada |
-| Primitives headless | `@spartan/ui` ou `ng-primitives` | última estável |
-| Ícones | `lucide-angular` | última estável |
-| Fonte | Inter via `@fontsource` | — |
+| Primitives headless | `spartan-ng` (`@spartan-ng/brain` + `@spartan-ng/cli`) | última estável |
+| Ícones | `@ng-icons/core` + `@ng-icons/lucide` | última estável |
+| Fonte | Montserrat via `@fontsource` | — |
 | Auth | adapter Keycloak (PKCE) | — |
 | E2E | Playwright | última estável |
 | Hosting | Vercel | Free |
@@ -55,7 +53,7 @@
   - **Mobile-first** para a rota `/tecnico` (touch targets ampliados, scroll vertical otimizado).
   - **Reactive Forms** com validação cruzada para criação de chamado.
   - **Drag & drop acessível** no kanban admin via primitives headless.
-  - Estilização **exclusivamente via Tailwind CSS 4**, consumindo o preset compartilhado.
+  - Estilização **exclusivamente via Tailwind CSS 4**, com tokens de tema definidos localmente neste repo (`src/styles.css`).
 
 ## 🗺️ Roadmap & Posição no Board
 
@@ -68,24 +66,18 @@
   - `4.12` — E2E cobrindo as 3 personas.
 - **Dependências bloqueadoras:** `hb-support-service` com endpoints de ciclo de vida (Fase 4.5) e cliente Keycloak `hibit` com roles configurados.
 
-## ⚙️ Variáveis de Ambiente (Previstas)
+## ⚙️ Configuração de Ambiente
 
-```bash
-NG_APP_SUPPORT_API_BASE_URL=https://hb-support-service.up.railway.app
-NG_APP_KEYCLOAK_URL=https://iam.hubinity.app
-NG_APP_KEYCLOAK_REALM=hibit
-NG_APP_KEYCLOAK_CLIENT_ID=hb-support-web
-```
+Não há variáveis de ambiente em tempo de build — a configuração (URL da API, URL/realm/client do Keycloak) vive em `src/environments/environment.ts` (produção) e `src/environments/environment.development.ts` (`ng serve`), trocadas automaticamente via `fileReplacements`. Nenhum dos dois arquivos contém segredo: `hb-support-web` é um client público PKCE, sem client secret.
 
-## 🚀 Como Será Executado (Quando Implementado)
+## 🚀 Como Executar
 
 ### Pré-requisitos
 
 - Node.js 22 LTS
-- Acesso ao GitHub Packages para `@hubinity/tailwind-preset`
 - Keycloak local rodando via `platform-infra` com usuários de teste nos 3 roles
 
-### Execução (Será disponível após bootstrap da Fase 4.8)
+### Execução
 
 ```bash
 npm ci

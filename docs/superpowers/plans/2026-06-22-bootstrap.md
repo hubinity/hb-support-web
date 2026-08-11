@@ -107,7 +107,7 @@ git commit -m "feat: bootstrap Angular 22 workspace for hb-support-web"
 ## Task 2: Tailwind CSS 4 + Dark Theme Tokens
 
 **Files:**
-- Create: `.postcssrc.json`, `components.json`
+- Create: `.postcssrc.json`
 - Modify: `src/styles.css`, `package.json` (via npm installs)
 
 **Interfaces:**
